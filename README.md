@@ -1,0 +1,215 @@
+# bookswipe
+
+English | [한국어](README.ko.md)
+
+![python](https://img.shields.io/badge/python-3.10%2B-blue)
+![platform](https://img.shields.io/badge/platform-macOS-lightgrey)
+![camera](https://img.shields.io/badge/input-webcam-green)
+![license](https://img.shields.io/badge/license-MIT-yellow)
+
+Hands-free page turning with nothing but your webcam.
+
+**Swipe your hand. Turn the page. Keep reading.**
+
+[Quick Start](#quick-start) · [Gestures](#gestures) · [Permissions](#macos-permissions) · [Troubleshooting](#troubleshooting)
+
+---
+
+## What Is Bookswipe?
+
+Bookswipe is a tiny Python app that detects hand swipes through your webcam and sends keyboard arrow presses.
+
+It is built for simple hands-free reading:
+
+- Swipe your **right hand to the left** → press `Right Arrow`
+- Swipe your **left hand to the right** → press `Left Arrow`
+- Press `ESC` → quit
+
+No account. No server. No setup dashboard. Just one Python file.
+
+## Quick Start
+
+### Step 1: Clone or open the project
+
+If you already have this project locally:
+
+```bash
+cd /Users/hani/Projects/bookswipe
+```
+
+If you downloaded it somewhere else:
+
+```bash
+cd path/to/bookswipe
+```
+
+### Step 2: Check Python
+
+```bash
+python3 --version
+```
+
+Python `3.10+` is recommended.
+
+If Python is not installed on macOS, install it with Homebrew:
+
+```bash
+brew install python
+```
+
+### Step 3: Create a virtual environment
+
+```bash
+python3 -m venv .venv
+```
+
+### Step 4: Activate it
+
+```bash
+source .venv/bin/activate
+```
+
+You should now see `(.venv)` at the beginning of your terminal prompt.
+
+### Step 5: Install dependencies
+
+```bash
+python -m pip install --upgrade pip
+pip install opencv-python mediapipe pyautogui
+```
+
+### Step 6: Run Bookswipe
+
+```bash
+python main.py
+```
+
+That's it. A camera window should open.
+
+## Gestures
+
+| Gesture | Result |
+| --- | --- |
+| Right hand swipes left | Presses `Right Arrow` |
+| Left hand swipes right | Presses `Left Arrow` |
+| `ESC` in the camera window | Quits the app |
+
+Tip: keep your hand visible to the webcam and make a clear horizontal swipe.
+
+## macOS Permissions
+
+Bookswipe needs two macOS permissions because it uses your webcam and sends keyboard input.
+
+### Camera
+
+Open:
+
+```text
+System Settings > Privacy & Security > Camera
+```
+
+Allow the app you use to run `python main.py`.
+
+Common examples:
+
+- Cursor
+- VSCode
+- Terminal
+- iTerm
+
+### Accessibility
+
+Open:
+
+```text
+System Settings > Privacy & Security > Accessibility
+```
+
+Allow the app you use to run `python main.py`.
+
+Common examples:
+
+- Cursor
+- VSCode
+- Terminal
+- iTerm
+
+After changing permissions, fully quit and reopen your terminal or editor.
+
+## Re-run Later
+
+After the first setup, you only need:
+
+```bash
+cd path/to/bookswipe
+source .venv/bin/activate
+python main.py
+```
+
+## Troubleshooting
+
+### The camera window does not open
+
+Check macOS camera permission:
+
+```text
+System Settings > Privacy & Security > Camera
+```
+
+Also close other apps that may already be using the camera.
+
+### Hands are detected, but arrow keys do not work
+
+Check macOS Accessibility permission:
+
+```text
+System Settings > Privacy & Security > Accessibility
+```
+
+Then fully quit and reopen Cursor, VSCode, Terminal, or iTerm.
+
+### `ModuleNotFoundError`
+
+Your virtual environment is probably not active, or dependencies were not installed.
+
+```bash
+source .venv/bin/activate
+pip install opencv-python mediapipe pyautogui
+python main.py
+```
+
+### `zsh: command not found: python`
+
+Use `python3` directly:
+
+```bash
+python3 main.py
+```
+
+Or activate the virtual environment first:
+
+```bash
+source .venv/bin/activate
+python main.py
+```
+
+## How It Works
+
+Bookswipe uses:
+
+- `opencv-python` to read webcam frames
+- `mediapipe` to detect hands
+- `pyautogui` to press arrow keys
+
+The app keeps a short history of each hand's horizontal position. When the movement passes the swipe threshold, it sends the matching arrow key.
+
+## Project Shape
+
+```text
+bookswipe/
+├── main.py
+├── README.md
+└── README.ko.md
+```
+
+One file runs the app. The README files explain how to run it.
