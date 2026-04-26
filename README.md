@@ -11,6 +11,8 @@ Hands-free page turning with nothing but your webcam.
 
 **Swipe your hand. Turn the page. Keep reading.**
 
+![Bookswipe preview](preview.png)
+
 [Quick Start](#quick-start) · [Gestures](#gestures) · [Permissions](#macos-permissions) · [Troubleshooting](#troubleshooting)
 
 ---
