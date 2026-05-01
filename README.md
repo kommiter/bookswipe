@@ -2,7 +2,7 @@
 
 English | [한국어](README.ko.md)
 
-![python](https://img.shields.io/badge/python-3.10%2B-blue)
+![python](https://img.shields.io/badge/python-3.12-blue)
 ![platform](https://img.shields.io/badge/platform-macOS-lightgrey)
 ![camera](https://img.shields.io/badge/input-webcam-green)
 ![license](https://img.shields.io/badge/license-MIT-yellow)
@@ -48,21 +48,21 @@ cd path/to/bookswipe
 ### Step 2: Check Python
 
 ```bash
-python3 --version
+python3.12 --version
 ```
 
-Python `3.10+` is recommended.
+Python `3.12` is recommended and tested. The dependency versions in `requirements.txt` are pinned from a working Python `3.12.13` setup.
 
 If Python is not installed on macOS, install it with Homebrew:
 
 ```bash
-brew install python
+brew install python@3.12
 ```
 
 ### Step 3: Create a virtual environment
 
 ```bash
-python3 -m venv .venv
+python3.12 -m venv .venv
 ```
 
 ### Step 4: Activate it
@@ -77,7 +77,7 @@ You should now see `(.venv)` at the beginning of your terminal prompt.
 
 ```bash
 python -m pip install --upgrade pip
-pip install opencv-python mediapipe pyautogui
+pip install -r requirements.txt
 ```
 
 ### Step 6: Run Bookswipe
@@ -138,6 +138,18 @@ Common examples:
 
 After changing permissions, fully quit and reopen your terminal or editor.
 
+### iPhone Continuity Camera
+
+If your iPhone camera opens instead of the MacBook camera, macOS is selecting Continuity Camera as the default webcam.
+
+To use the MacBook camera, turn off Continuity Camera on your iPhone:
+
+```text
+iPhone Settings > General > AirPlay & Continuity > Continuity Camera
+```
+
+Then quit and reopen Cursor, VSCode, Terminal, or iTerm before running Bookswipe again.
+
 ## Re-run Later
 
 After the first setup, you only need:
@@ -176,16 +188,16 @@ Your virtual environment is probably not active, or dependencies were not instal
 
 ```bash
 source .venv/bin/activate
-pip install opencv-python mediapipe pyautogui
+pip install -r requirements.txt
 python main.py
 ```
 
 ### `zsh: command not found: python`
 
-Use `python3` directly:
+Use `python3.12` directly:
 
 ```bash
-python3 main.py
+python3.12 main.py
 ```
 
 Or activate the virtual environment first:
@@ -210,6 +222,7 @@ The app keeps a short history of each hand's horizontal position. When the movem
 ```text
 bookswipe/
 ├── main.py
+├── requirements.txt
 ├── README.md
 └── README.ko.md
 ```

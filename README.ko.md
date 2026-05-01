@@ -2,7 +2,7 @@
 
 [English](README.md) | 한국어
 
-![python](https://img.shields.io/badge/python-3.10%2B-blue)
+![python](https://img.shields.io/badge/python-3.12-blue)
 ![platform](https://img.shields.io/badge/platform-macOS-lightgrey)
 ![camera](https://img.shields.io/badge/input-webcam-green)
 ![license](https://img.shields.io/badge/license-MIT-yellow)
@@ -48,21 +48,21 @@ cd path/to/bookswipe
 ### Step 2: Python 확인
 
 ```bash
-python3 --version
+python3.12 --version
 ```
 
-Python `3.10+`을 권장합니다.
+Python `3.12`를 권장하며, 이 버전에서 테스트했습니다. `requirements.txt`의 의존성 버전은 실제로 동작 확인한 Python `3.12.13` 환경을 기준으로 고정했습니다.
 
 macOS에 Python이 없다면 Homebrew로 설치할 수 있습니다.
 
 ```bash
-brew install python
+brew install python@3.12
 ```
 
 ### Step 3: 가상환경 만들기
 
 ```bash
-python3 -m venv .venv
+python3.12 -m venv .venv
 ```
 
 ### Step 4: 가상환경 활성화
@@ -77,7 +77,7 @@ source .venv/bin/activate
 
 ```bash
 python -m pip install --upgrade pip
-pip install opencv-python mediapipe pyautogui
+pip install -r requirements.txt
 ```
 
 ### Step 6: Bookswipe 실행
@@ -138,6 +138,18 @@ Bookswipe는 웹캠을 사용하고 키보드 입력을 보내기 때문에 macO
 
 권한을 바꾼 뒤에는 터미널이나 에디터를 완전히 종료했다가 다시 여는 것이 좋습니다.
 
+### iPhone 연속성 카메라
+
+맥북 카메라 대신 iPhone 카메라가 열린다면 macOS가 iPhone의 연속성 카메라를 기본 웹캠처럼 선택한 상태입니다.
+
+맥북 내장 카메라를 사용하려면 iPhone에서 연속성 카메라를 끄세요.
+
+```text
+iPhone 설정 > 일반 > AirPlay 및 연속성 > 연속성 카메라
+```
+
+설정을 바꾼 뒤에는 Cursor, VSCode, Terminal, iTerm 등을 완전히 종료하고 다시 실행하세요.
+
 ## 나중에 다시 실행하기
 
 최초 설정이 끝난 뒤에는 아래 명령만 실행하면 됩니다.
@@ -176,16 +188,16 @@ macOS 손쉬운 사용 권한을 확인하세요.
 
 ```bash
 source .venv/bin/activate
-pip install opencv-python mediapipe pyautogui
+pip install -r requirements.txt
 python main.py
 ```
 
 ### `zsh: command not found: python`
 
-`python3`를 직접 사용하세요.
+`python3.12`를 직접 사용하세요.
 
 ```bash
-python3 main.py
+python3.12 main.py
 ```
 
 또는 가상환경을 먼저 활성화하세요.
@@ -210,6 +222,7 @@ Bookswipe는 다음 패키지를 사용합니다.
 ```text
 bookswipe/
 ├── main.py
+├── requirements.txt
 ├── README.md
 └── README.ko.md
 ```
