@@ -215,13 +215,14 @@ Bookswipe uses:
 - `mediapipe` to detect hands
 - `pyautogui` to press arrow keys
 
-The app keeps a short history of each hand's horizontal position. When the movement passes the swipe threshold, it sends the matching arrow key.
+The app keeps a short history of each hand's horizontal position. When the movement passes the swipe threshold, it sends the matching arrow key and plays `sound.wav`.
 
 ## Project Shape
 
 ```text
 bookswipe/
 ├── main.py
+├── sound.wav
 ├── requirements.txt
 ├── README.md
 └── README.ko.md

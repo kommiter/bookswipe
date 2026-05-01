@@ -1,4 +1,6 @@
 from collections import deque
+from pathlib import Path
+import subprocess
 import time
 
 import cv2
@@ -12,6 +14,7 @@ COOLDOWN_SECONDS = 0.8
 
 CAMERA_INDEX = 0
 WINDOW_NAME = "bookswipe - press ESC to quit"
+SOUND_PATH = Path(__file__).with_name("sound.wav")
 
 
 def get_hand_center_x(hand_landmarks):
@@ -39,6 +42,17 @@ def draw_status(frame, message):
         (0, 255, 0),
         2,
         cv2.LINE_AA,
+    )
+
+
+def play_turn_sound():
+    if not SOUND_PATH.exists():
+        return
+
+    subprocess.Popen(
+        ["afplay", str(SOUND_PATH)],
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
     )
 
 
@@ -94,6 +108,7 @@ def main():
 
                         if arrow_key and can_trigger:
                             pyautogui.press(arrow_key)
+                            play_turn_sound()
                             last_triggered_at[hand_label] = now
                             history.clear()
                             last_message = f"{hand_label} hand swipe -> {arrow_key}"

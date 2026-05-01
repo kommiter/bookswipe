@@ -215,13 +215,14 @@ Bookswipe는 다음 패키지를 사용합니다.
 - `mediapipe`: 손을 감지합니다.
 - `pyautogui`: 방향키를 입력합니다.
 
-앱은 각 손의 가로 위치를 짧게 기록합니다. 움직임이 스와이프 기준을 넘으면 해당 방향키를 입력합니다.
+앱은 각 손의 가로 위치를 짧게 기록합니다. 움직임이 스와이프 기준을 넘으면 해당 방향키를 입력하고 `sound.wav`를 재생합니다.
 
 ## 프로젝트 구조
 
 ```text
 bookswipe/
 ├── main.py
+├── sound.wav
 ├── requirements.txt
 ├── README.md
 └── README.ko.md
